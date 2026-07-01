@@ -1,40 +1,59 @@
 package testPackage;
 
-import org.jspecify.annotations.NonNull;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.testng.Assert;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 public class BasicSeleniumTest {
 
-    @Test
-     public void testExample(){
-        //Test Implementation
-        // TestNG >> Test Suite >> Test >> Test Class >> Test Method
-        WebDriver driver;
+    // WebDriver instance shared by test methods
+    private WebDriver driver;
+
+    @BeforeMethod
+    public void setUp() {
+        // Create ChromeDriver with optimized options. Ensure chromedriver is available on PATH
         driver = new ChromeDriver(getOptimizedOptions());
-        driver.navigate().to("http://www.google.com");
-        driver.quit();
-        //ChromeOptions options = new ChromeOptions(); لو عندي كروم بس ف الشركة ده احسن عشان في ميثود اكتر من ويب درايفر بس
-       // driver.navigate().to("https://www.google.com"); = driver.get(); بيعملو اكسيكيوشن لنفس سطر الكرد
+        driver.navigate().to("https://www.google.com");
+    }
 
-     }
+    @AfterMethod
+    public void tearDown() {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
 
-    public static @NonNull ChromeOptions getOptimizedOptions() {
-    ChromeOptions options = new ChromeOptions();
+    @Test
+    public void checkGooglePageUrl() {
+        String currentUrl = driver.getCurrentUrl();
+        System.out.println("Current URL: " + currentUrl);
+        Assert.assertEquals(currentUrl, "https://www.google.com/");
+    }
 
-    // Essential execution mode
-//     options.addArguments("--headless");
+    @Test
+    public void checkGooglePageTitle() {
+        String currentPageTitle = driver.getTitle();
+        System.out.println("Current Page Title: " + currentPageTitle);
+        Assert.assertEquals(currentPageTitle, "Google");
+    }
 
-    // CI/CD-specific stability
-    options.addArguments("--no-sandbox");
-    options.addArguments("--disable-dev-shm-usage");
+    public static ChromeOptions getOptimizedOptions() {
+        ChromeOptions options = new ChromeOptions();
 
-    // Performance & consistency
-    options.addArguments("--disable-extensions");
-    options.addArguments("--window-size=1920,1080");
+        // CI/CD-specific stability
+        // options.addArguments("--headless"); // enable if you want headless execution
+        options.addArguments("--no-sandbox");
+        options.addArguments("--disable-dev-shm-usage");
 
-    return options;
-   }
+        // Performance & consistency
+        options.addArguments("--disable-extensions");
+        options.addArguments("--window-size=1920,1080");
+
+        return options;
+    }
 }
+
