@@ -1,4 +1,4 @@
-package testPackage;
+package demo;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -9,22 +9,21 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 public class BasicSeleniumTest {
-
-    // WebDriver instance shared by test methods
-    private WebDriver driver;
+    // TestNG / JUnit > Test Workflow Management + Checkpoints / Assertions + ...etc
+    // TestNG >> Test Suite >> Test >> Test Class >> Test Method
+    // new browser session > browser action > element identification > element action > get element info / get browser info > checkpoint
+    // Assertion (Hard Assertion) X Verification (Soft Assertion)
+    WebDriver driver;
 
     @BeforeMethod
     public void setUp() {
-        // Create ChromeDriver with optimized options. Ensure chromedriver is available on PATH
         driver = new ChromeDriver(getOptimizedOptions());
-        driver.navigate().to("https://www.google.com");
+        driver.navigate().to("https://www.google.com/");
     }
 
     @AfterMethod
     public void tearDown() {
-        if (driver != null) {
-            driver.quit();
-        }
+        driver.quit();
     }
 
     @Test
@@ -44,8 +43,10 @@ public class BasicSeleniumTest {
     public static ChromeOptions getOptimizedOptions() {
         ChromeOptions options = new ChromeOptions();
 
+        // Essential execution mode
+//        options.addArguments("--headless");
+
         // CI/CD-specific stability
-        // options.addArguments("--headless"); // enable if you want headless execution
         options.addArguments("--no-sandbox");
         options.addArguments("--disable-dev-shm-usage");
 
@@ -56,4 +57,3 @@ public class BasicSeleniumTest {
         return options;
     }
 }
-
